@@ -9,8 +9,11 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddTransient<RepositoryEmpleados>();
 
-string connectionString = builder.Configuration.GetConnectionString("SqlEmpleados");
-builder.Services.AddDbContext<EmpleadosContext>(options => options.UseSqlServer(connectionString));
+//string connectionStringSql = builder.Configuration.GetConnectionString("SqlEmpleados");
+//builder.Services.AddDbContext<EmpleadosContext>(options => options.UseSqlServer(connectionStringSql));
+
+string connectionStringOracle = builder.Configuration.GetConnectionString("OracleEmpleados");
+builder.Services.AddDbContext<EmpleadosContext>(options => options.UseOracle(connectionStringOracle));
 
 var app = builder.Build();
 

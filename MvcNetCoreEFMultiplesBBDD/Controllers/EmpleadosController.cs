@@ -18,5 +18,11 @@ namespace MvcNetCoreEFMultiplesBBDD.Controllers
             List<VistaEmpleado> empleados = await this.repo.GetVistaEmpleadosAsync();
             return View(empleados);
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            VistaEmpleado empleado = await this.repo.GetEmpleadoDetailsAsync(id);
+            return View(empleado);
+        }
     }
 }
