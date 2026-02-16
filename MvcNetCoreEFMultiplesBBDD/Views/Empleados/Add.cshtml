@@ -1,0 +1,87 @@
+﻿@model DatosEmpleado
+
+@{
+    ViewData["Title"] = "Nuevo Empleado";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Alta de Nuevo Empleado</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Apellido" class="form-label fw-bold">Apellido</label>
+                                <input asp-for="Apellido" class="form-control" placeholder="Ej: PEREZ" />
+                                <span asp-validation-for="Apellido" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Oficio" class="form-label fw-bold">Oficio</label>
+                                <input asp-for="Oficio" class="form-control" placeholder="Ej: VENDEDOR" />
+                                <span asp-validation-for="Oficio" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Salario" class="form-label fw-bold">Salario</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">€</span>
+                                    <input asp-for="Salario" class="form-control" type="number" />
+                                </div>
+                                <span asp-validation-for="Salario" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Comision" class="form-label fw-bold">Comisión</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">€</span>
+                                    <input asp-for="Comision" class="form-control" type="number" />
+                                </div>
+                                <span asp-validation-for="Comision" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Director" class="form-label fw-bold">ID Director</label>
+                                <input asp-for="Director" class="form-control" type="number" placeholder="Ej: 7902" />
+                                <span asp-validation-for="Director" class="text-danger"></span>
+                                <div class="form-text text-muted">Introduce el número de empleado del jefe.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Departamento" class="form-label fw-bold">Nombre Departamento</label>
+                                <input asp-for="Departamento" class="form-control" placeholder="Ej: VENTAS" />
+                                <span asp-validation-for="Departamento" class="text-danger"></span>
+                                <div class="form-text text-muted">Debe coincidir con el nombre exacto (CONTABILIDAD, VENTAS, etc).</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a asp-action="Index" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fa fa-save"></i> Guardar Empleado
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

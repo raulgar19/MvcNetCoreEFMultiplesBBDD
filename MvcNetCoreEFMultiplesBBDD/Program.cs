@@ -1,19 +1,25 @@
 using Microsoft.EntityFrameworkCore;
 using MvcNetCoreEFMultiplesBBDD.Data;
 using MvcNetCoreEFMultiplesBBDD.Repositories;
+using MvcNetCoreEFMultiplesBBDD.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddTransient<RepositoryEmpleados>();
+//builder.Services.AddTransient<IRepositoryEmpleados, RepositoryEmpleadosSqlServer>();
+//builder.Services.AddTransient<IRepositoryEmpleados, RepositoryEmpleadosOracle>();
+builder.Services.AddTransient<IRepositoryEmpleados, RepositoryEmpleadosMySQL>();
 
 //string connectionStringSql = builder.Configuration.GetConnectionString("SqlEmpleados");
 //builder.Services.AddDbContext<EmpleadosContext>(options => options.UseSqlServer(connectionStringSql));
 
-string connectionStringOracle = builder.Configuration.GetConnectionString("OracleEmpleados");
-builder.Services.AddDbContext<EmpleadosContext>(options => options.UseOracle(connectionStringOracle));
+//string connectionStringOracle = builder.Configuration.GetConnectionString("OracleEmpleados");
+//builder.Services.AddDbContext<EmpleadosContext>(options => options.UseOracle(connectionStringOracle));
+
+string connectionStringMySQL = builder.Configuration.GetConnectionString("MySQLEmpleados");
+builder.Services.AddDbContext<EmpleadosContext>(options => options.UseMySQL(connectionStringMySQL));
 
 var app = builder.Build();
 

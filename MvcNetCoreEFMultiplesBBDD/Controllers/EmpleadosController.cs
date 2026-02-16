@@ -1,14 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MvcNetCoreEFMultiplesBBDD.Models;
 using MvcNetCoreEFMultiplesBBDD.Repositories;
+using MvcNetCoreEFMultiplesBBDD.Repositories.Interfaces;
 
 namespace MvcNetCoreEFMultiplesBBDD.Controllers
 {
     public class EmpleadosController : Controller
     {
-        private RepositoryEmpleados repo;
+        private IRepositoryEmpleados repo;
 
-        public EmpleadosController(RepositoryEmpleados repo)
+        public EmpleadosController(IRepositoryEmpleados repo)
         {
             this.repo = repo;
         }
@@ -23,6 +24,18 @@ namespace MvcNetCoreEFMultiplesBBDD.Controllers
         {
             VistaEmpleado empleado = await this.repo.GetEmpleadoDetailsAsync(id);
             return View(empleado);
+        }
+
+        public async Task<IActionResult> Add()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Add(DatosEmpleado datosEmpleado)
+        {
+            int idGenerado = await this.repo.InsertEmpleadoAsync(datosEmpleado.Apellido, datosEmpleado.Oficio, datosEmpleado.Director, datosEmpleado.Salario, datosEmpleado.Comision, datosEmpleado.Departamento);
+            return RedirectToAction("Details", new { id = idGenerado });
         }
     }
 }
